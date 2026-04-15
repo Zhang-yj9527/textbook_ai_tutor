@@ -1,0 +1,67 @@
+{
+  "collection_name": "textbook_政策文件_parsed",
+  "top_k": 3,
+  "run_qa": true,
+  "cases": [
+    {
+      "question": "员工工作满多久可以享受带薪年假？",
+      "expected_retrieval_keywords": ["工作满1年", "5天"],
+      "expected_answer_keywords": ["1年", "5天"]
+    },
+    {
+      "question": "年假一共有几天？",
+      "expected_retrieval_keywords": ["5天带薪年假"],
+      "expected_answer_keywords": ["5天"]
+    },
+    {
+      "question": "年假有效期到什么时候？",
+      "expected_retrieval_keywords": ["次年3月31日"],
+      "expected_answer_keywords": ["次年3月31日"]
+    },
+    {
+      "question": "使用年假前需要谁审批？",
+      "expected_retrieval_keywords": ["部门经理审批"],
+      "expected_answer_keywords": ["部门经理"]
+    },
+    {
+      "question": "工作日上班时间是几点到几点？",
+      "expected_retrieval_keywords": ["9:00-18:00"],
+      "expected_answer_keywords": ["9:00-18:00"]
+    },
+    {
+      "question": "迟到超过多少分钟记为缺勤？",
+      "expected_retrieval_keywords": ["30分钟", "缺勤"],
+      "expected_answer_keywords": ["30分钟", "缺勤"]
+    },
+    {
+      "question": "考勤制度里对迟到的规定是什么？",
+      "expected_retrieval_keywords": ["迟到超过30分钟记为缺勤"],
+      "expected_answer_keywords": ["30分钟", "缺勤"]
+    },
+    {
+      "question": "公司年假政策提到的核心条件是什么？",
+      "expected_retrieval_keywords": ["工作满1年", "5天带薪年假"],
+      "expected_answer_keywords": ["1年", "5天"]
+    },
+    {
+      "question": "年假政策中，审批环节有什么要求？",
+      "expected_retrieval_keywords": ["部门经理审批后方可使用"],
+      "expected_answer_keywords": ["部门经理审批"]
+    },
+    {
+      "question": "这份文件里的考勤时间安排是怎样的？",
+      "expected_retrieval_keywords": ["工作日上班时间：9:00-18:00"],
+      "expected_answer_keywords": ["9:00-18:00"]
+    },
+    {
+      "question": "年假有效期是否跨到次年？",
+      "expected_retrieval_keywords": ["次年3月31日"],
+      "expected_answer_keywords": ["次年3月31日"]
+    },
+    {
+      "question": "如果员工刚满一年，能休多少天年假？",
+      "expected_retrieval_keywords": ["工作满1年可享受5天带薪年假"],
+      "expected_answer_keywords": ["5天"]
+    }
+  ]
+}

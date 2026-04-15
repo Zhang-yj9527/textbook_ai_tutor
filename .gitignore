@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Virtual env
+.venv/
+venv/
+
+# Local data
+data/uploads/*
+data/parsed/*
+data/vectorstore/*
+!data/uploads/.gitkeep
+!data/parsed/.gitkeep
+!data/vectorstore/.gitkeep
+
+# Env files
+.env
+
+# Notebook checkpoints
+.ipynb_checkpoints/

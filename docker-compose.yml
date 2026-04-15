@@ -1,0 +1,22 @@
+services:
+  textbook-ai-tutor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: textbook-ai-tutor
+    env_file:
+      - .env
+    environment:
+      EMBEDDING_LOCAL_MODEL_DIR: /models/bge-small-zh-v1.5
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ../bge-small-zh-v1.5:/models/bge-small-zh-v1.5:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys;sys.exit(0) if urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=5).getcode()==200 else sys.exit(1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

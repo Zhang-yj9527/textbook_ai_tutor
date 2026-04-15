@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Textbook AI Tutor Demo</title>
+  <style>
+    :root {
+      --bg: #0f1318;
+      --panel: #161b22;
+      --panel-2: #1c2430;
+      --text: #e6edf3;
+      --muted: #9fb0c0;
+      --accent: #10a37f;
+      --accent-2: #0d8e6f;
+      --danger: #ef4444;
+      --border: #263142;
+      --user: #12352d;
+      --assistant: #1e2633;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #1a2330 0%, var(--bg) 45%);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      height: 100vh;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, #121922 0%, #0f141b 100%);
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 16px rgba(16, 163, 127, 0.8);
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      letter-spacing: 0.3px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 8px 0 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(16, 163, 127, 0.2);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .12s ease, opacity .12s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    button.primary:hover { background: var(--accent-2); }
+
+    button.secondary {
+      background: #253246;
+      color: var(--text);
+      border: 1px solid #31425a;
+    }
+
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .main {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      height: 100vh;
+    }
+
+    .header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 20, 27, 0.65);
+      backdrop-filter: blur(6px);
+    }
+
+    .header h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .messages {
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg {
+      max-width: 900px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      animation: fade .2s ease;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--user);
+    }
+
+    .msg.assistant {
+      align-self: flex-start;
+      background: var(--assistant);
+    }
+
+    .msg.system {
+      align-self: center;
+      background: #253246;
+      color: #d9e2ec;
+      font-size: 12px;
+    }
+
+    .composer {
+      border-top: 1px solid var(--border);
+      padding: 14px 18px;
+      background: #0f141b;
+    }
+
+    .composer-grid {
+      display: grid;
+      grid-template-columns: 170px 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    .danger {
+      color: #fecaca;
+      background: #3b1f24;
+      border: 1px solid #5a2630;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .composer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>Textbook AI Tutor</h1>
+      </div>
+
+      <div class="card">
+        <h2>教材上传</h2>
+        <label for="fileInput">PDF / TXT / DOCX</label>
+        <input id="fileInput" type="file" />
+        <div class="btn-row">
+          <button id="uploadBtn" class="primary">上传并解析</button>
+          <button id="buildBtn" class="secondary">构建索引</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>参数</h2>
+        <label for="parsedFilename">parsed_filename</label>
+        <input id="parsedFilename" placeholder="例如 jizu.parsed.txt" />
+
+        <label for="collectionName">collection_name</label>
+        <input id="collectionName" placeholder="构建索引后自动填充" />
+
+        <label for="topK">top_k</label>
+        <input id="topK" type="number" value="5" min="1" max="10" />
+
+        <label for="chapterHint">chapter_hint</label>
+        <input id="chapterHint" value="冯诺依曼" />
+
+        <div class="btn-row">
+          <button id="evalBtn" class="secondary">快速评测</button>
+          <button id="clearBtn" class="secondary">清空对话</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>状态</h2>
+        <div id="statusText" class="status">等待操作...</div>
+        <div id="errorText" class="danger"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="header">
+        <h3>教材智能学习助手</h3>
+        <p>支持问答、摘要、提纲和评测。先上传教材并构建索引，再开始提问。</p>
+      </div>
+
+      <section id="messages" class="messages">
+        <div class="msg system">你好，先在左侧上传教材并构建索引。你也可以直接提问，我会按你选择的模式调用后端接口。</div>
+      </section>
+
+      <section class="composer">
+        <div class="composer-grid">
+          <div>
+            <label for="modeSelect">模式</label>
+            <select id="modeSelect">
+              <option value="qa" selected>问答 QA</option>
+              <option value="summary">章节摘要</option>
+              <option value="outline">复习提纲</option>
+              <option value="retrieval">仅检索</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="promptInput">输入内容</label>
+            <textarea id="promptInput" placeholder="例如：冯诺依曼体系结构的核心思想是什么？"></textarea>
+            <div class="footer-note">提示：摘要/提纲模式会优先使用输入内容，chapter_hint 作为兜底。</div>
+          </div>
+
+          <button id="sendBtn" class="primary">发送</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const apiPrefix = '/api/v1';
+
+    const fileInput = document.getElementById('fileInput');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const buildBtn = document.getElementById('buildBtn');
+    const evalBtn = document.getElementById('evalBtn');
+    const clearBtn = document.getElementById('clearBtn');
+
+    const parsedFilename = document.getElementById('parsedFilename');
+    const collectionName = document.getElementById('collectionName');
+    const topK = document.getElementById('topK');
+    const chapterHint = document.getElementById('chapterHint');
+
+    const modeSelect = document.getElementById('modeSelect');
+    const promptInput = document.getElementById('promptInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    const messages = document.getElementById('messages');
+    const statusText = document.getElementById('statusText');
+    const errorText = document.getElementById('errorText');
+
+    function setStatus(text) {
+      statusText.textContent = text;
+    }
+
+    function setError(text) {
+      if (!text) {
+        errorText.style.display = 'none';
+        errorText.textContent = '';
+        return;
+      }
+      errorText.style.display = 'block';
+      errorText.textContent = text;
+    }
+
+    function addMessage(role, text) {
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      div.textContent = text;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    async function requestJson(url, options) {
+      const res = await fetch(url, options);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.detail || `请求失败: ${res.status}`);
+      }
+      return data;
+    }
+
+    uploadBtn.addEventListener('click', async () => {
+      setError('');
+      const file = fileInput.files[0];
+      if (!file) {
+        setError('请先选择一个文件。');
+        return;
+      }
+
+      const fd = new FormData();
+      fd.append('file', file);
+      setStatus('正在上传并解析...');
+
+      try {
+        const data = await requestJson(`${apiPrefix}/textbook/upload`, {
+          method: 'POST',
+          body: fd,
+        });
+        parsedFilename.value = data.parsed_filename || '';
+        setStatus(`上传成功: ${data.filename}\nparsed: ${data.parsed_filename}\n字符数: ${data.parsed_char_count}`);
+        addMessage('system', `已上传 ${data.filename}，并生成 ${data.parsed_filename}`);
+      } catch (err) {
+        setError(err.message);
+        setStatus('上传失败');
+      }
+    });
+
+    buildBtn.addEventListener('click', async () => {
+      setError('');
+      const parsed = parsedFilename.value.trim();
+      if (!parsed) {
+        setError('请先提供 parsed_filename（可先上传文件自动填充）。');
+        return;
+      }
+
+      setStatus('正在构建索引...');
+      try {
+        const data = await requestJson(`${apiPrefix}/textbook/index/build`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            parsed_filename: parsed,
+            reset_collection: true,
+            chunk_size: 500,
+            chunk_overlap: 100,
+          }),
+        });
+        collectionName.value = data.collection_name || '';
+        setStatus(`建索引成功\ncollection: ${data.collection_name}\nchunks: ${data.chunk_count}`);
+        addMessage('system', `索引构建完成: ${data.collection_name}（${data.chunk_count} chunks）`);
+      } catch (err) {
+        setError(err.message);
+        setStatus('建索引失败');
+      }
+    });
+
+    evalBtn.addEventListener('click', async () => {
+      setError('');
+      const collection = collectionName.value.trim();
+      if (!collection) {
+        setError('请先构建索引，获取 collection_name。');
+        return;
+      }
+
+      setStatus('正在运行评测...');
+      try {
+        const data = await requestJson(`${apiPrefix}/textbook/eval/run`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            collection_name: collection,
+            top_k: Number(topK.value || 5),
+            run_qa: true,
+            cases: [
+              {
+                question: '冯诺依曼体系结构的核心思想是什么？',
+                expected_retrieval_keywords: ['冯诺依曼', '存储'],
+                expected_answer_keywords: ['冯诺依曼', '存储'],
+              },
+              {
+                question: '计算机执行程序的基本流程可以概括为什么？',
+                expected_retrieval_keywords: ['取指', '执行'],
+                expected_answer_keywords: ['取指', '执行'],
+              }
+            ]
+          }),
+        });
+        const text = `评测完成\nretrieval_hit_rate=${data.retrieval_hit_rate}\nanswer_hit_rate=${data.answer_hit_rate}`;
+        setStatus(text);
+        addMessage('assistant', text);
+      } catch (err) {
+        setError(err.message);
+        setStatus('评测失败');
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      messages.innerHTML = '<div class="msg system">对话已清空。你可以继续测试各接口。</div>';
+      setError('');
+    });
+
+    sendBtn.addEventListener('click', async () => {
+      setError('');
+      const mode = modeSelect.value;
+      const text = promptInput.value.trim();
+      const collection = collectionName.value.trim();
+      const parsed = parsedFilename.value.trim();
+      const k = Number(topK.value || 5);
+      const hint = chapterHint.value.trim();
+
+      if (!text && mode !== 'summary' && mode !== 'outline') {
+        setError('请输入问题。');
+        return;
+      }
+
+      addMessage('user', text || `请根据 ${hint} 生成内容`);
+      setStatus(`正在执行 ${mode}...`);
+
+      try {
+        if (mode === 'retrieval') {
+          if (!collection) throw new Error('请先构建索引并填写 collection_name。');
+          const data = await requestJson(`${apiPrefix}/textbook/retrieval/search`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ collection_name: collection, query: text, top_k: k }),
+          });
+          const first = (data.results || [])[0];
+          addMessage('assistant', `检索命中 ${data.result_count} 条。\n首条片段: ${(first?.content || '').slice(0, 260)}`);
+        } else if (mode === 'qa') {
+          if (!collection) throw new Error('请先构建索引并填写 collection_name。');
+          const data = await requestJson(`${apiPrefix}/textbook/assistant/run`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              task_type: 'qa',
+              collection_name: collection,
+              question: text,
+              top_k: k,
+            }),
+          });
+          addMessage('assistant', data.result?.answer || '无回答');
+        } else if (mode === 'summary') {
+          if (!parsed) throw new Error('请先上传并解析，填写 parsed_filename。');
+          const effectiveHint = text || hint;
+          const data = await requestJson(`${apiPrefix}/textbook/assistant/run`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              task_type: 'summary',
+              parsed_filename: parsed,
+              chapter_hint: effectiveHint,
+              max_summary_words: 220,
+            }),
+          });
+          addMessage('assistant', data.result?.summary || '无摘要');
+        } else if (mode === 'outline') {
+          if (!parsed) throw new Error('请先上传并解析，填写 parsed_filename。');
+          const effectiveHint = text || hint;
+          const data = await requestJson(`${apiPrefix}/textbook/assistant/run`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              task_type: 'outline',
+              parsed_filename: parsed,
+              chapter_hint: effectiveHint,
+              max_outline_words: 260,
+            }),
+          });
+          addMessage('assistant', data.result?.outline || '无提纲');
+        }
+        setStatus(`执行完成: ${mode}`);
+      } catch (err) {
+        setError(err.message);
+        setStatus(`执行失败: ${mode}`);
+        addMessage('assistant', `执行失败: ${err.message}`);
+      }
+    });
+  </script>
+</body>
+</html>

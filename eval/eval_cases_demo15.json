@@ -1,0 +1,82 @@
+{
+  "collection_name": "textbook_demo_textbook_parsed",
+  "top_k": 3,
+  "run_qa": true,
+  "cases": [
+    {
+      "question": "第一章主要讲了什么？",
+      "expected_retrieval_keywords": ["关系模型"],
+      "expected_answer_keywords": ["关系模型"]
+    },
+    {
+      "question": "这本教材测试文本在说什么主题？",
+      "expected_retrieval_keywords": ["数据库教材"],
+      "expected_answer_keywords": ["关系模型"]
+    },
+    {
+      "question": "第一章介绍了哪个核心模型？",
+      "expected_retrieval_keywords": ["第一章", "关系模型"],
+      "expected_answer_keywords": ["关系模型"]
+    },
+    {
+      "question": "教材提到第一章的知识点是什么？",
+      "expected_retrieval_keywords": ["第一章", "关系模型"],
+      "expected_answer_keywords": ["关系模型"]
+    },
+    {
+      "question": "请概括第一章内容。",
+      "expected_retrieval_keywords": ["第一章", "关系模型"],
+      "expected_answer_keywords": ["关系模型"]
+    },
+    {
+      "question": "文档里第一章讲解的是哪类模型？",
+      "expected_retrieval_keywords": ["第一章", "关系模型"],
+      "expected_answer_keywords": ["关系模型"]
+    },
+    {
+      "question": "这份教材文本里第一章聚焦什么概念？",
+      "expected_retrieval_keywords": ["第一章", "关系模型"],
+      "expected_answer_keywords": ["关系模型"]
+    },
+    {
+      "question": "根据教材，第一章介绍了什么？",
+      "expected_retrieval_keywords": ["第一章", "关系模型"],
+      "expected_answer_keywords": ["关系模型"]
+    },
+    {
+      "question": "教材示例里第一章的重点是什么模型？",
+      "expected_retrieval_keywords": ["第一章", "关系模型"],
+      "expected_answer_keywords": ["关系模型"]
+    },
+    {
+      "question": "这段教材内容是否涉及关系模型？",
+      "expected_retrieval_keywords": ["关系模型"],
+      "expected_answer_keywords": ["关系模型"]
+    },
+    {
+      "question": "文档中第一章有没有提到关系模型？",
+      "expected_retrieval_keywords": ["第一章", "关系模型"],
+      "expected_answer_keywords": ["关系模型"]
+    },
+    {
+      "question": "请告诉我第一章介绍的主要对象。",
+      "expected_retrieval_keywords": ["第一章", "关系模型"],
+      "expected_answer_keywords": ["关系模型"]
+    },
+    {
+      "question": "这本数据库教材测试文本第一章是什么主题？",
+      "expected_retrieval_keywords": ["数据库教材", "第一章", "关系模型"],
+      "expected_answer_keywords": ["关系模型"]
+    },
+    {
+      "question": "第一章内容与关系模型之间是什么关系？",
+      "expected_retrieval_keywords": ["第一章", "关系模型"],
+      "expected_answer_keywords": ["关系模型"]
+    },
+    {
+      "question": "如果只看第一章，应该记住哪个模型名？",
+      "expected_retrieval_keywords": ["第一章", "关系模型"],
+      "expected_answer_keywords": ["关系模型"]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "collection_name": "textbook_jizu_parsed_e79858a0",
+  "top_k": 5,
+  "run_qa": true,
+  "cases": [
+    {
+      "question": "冯诺依曼体系结构的核心思想是什么？",
+      "expected_retrieval_keywords": ["冯诺依曼", "存储程序", "程序控制"],
+      "expected_answer_keywords": ["存储程序", "程序控制"]
+    },
+    {
+      "question": "存储程序思想指的是什么？",
+      "expected_retrieval_keywords": ["存储程序", "二进制", "存储器"],
+      "expected_answer_keywords": ["程序", "存储器"]
+    },
+    {
+      "question": "程序控制思想的关键点是什么？",
+      "expected_retrieval_keywords": ["程序控制", "控制器", "顺序执行"],
+      "expected_answer_keywords": ["控制器", "顺序执行"]
+    },
+    {
+      "question": "计算机系统通常由哪两部分构成？",
+      "expected_retrieval_keywords": ["硬件", "软件"],
+      "expected_answer_keywords": ["硬件", "软件"]
+    },
+    {
+      "question": "性能公式里常见的三个关键量是什么？",
+      "expected_retrieval_keywords": ["指令数", "CPI", "时钟周期"],
+      "expected_answer_keywords": ["指令数", "CPI", "时钟周期"]
+    },
+    {
+      "question": "CPU 流水线可能会遇到哪些冲突？",
+      "expected_retrieval_keywords": ["流水线", "结构", "数据", "控制"],
+      "expected_answer_keywords": ["结构", "数据", "控制"]
+    },
+    {
+      "question": "Cache 在存储层次中的作用是什么？",
+      "expected_retrieval_keywords": ["Cache", "存储", "层次"],
+      "expected_answer_keywords": ["Cache", "存储"]
+    },
+    {
+      "question": "中断和 DMA 分别属于哪类 I/O 相关机制？",
+      "expected_retrieval_keywords": ["中断", "DMA", "I/O"],
+      "expected_answer_keywords": ["中断", "DMA"]
+    },
+    {
+      "question": "CISC 与 RISC 的比较通常关注什么？",
+      "expected_retrieval_keywords": ["CISC", "RISC", "指令"],
+      "expected_answer_keywords": ["CISC", "RISC"]
+    },
+    {
+      "question": "计算机执行程序的基本流程可概括为什么？",
+      "expected_retrieval_keywords": ["取指", "执行"],
+      "expected_answer_keywords": ["取指", "执行"]
+    },
+    {
+      "question": "教材里提到冯诺依曼核心思想出现在哪一段语义附近？",
+      "expected_retrieval_keywords": ["冯诺依曼", "存储程序", "程序控制"],
+      "expected_answer_keywords": ["冯诺依曼"]
+    },
+    {
+      "question": "关于程序控制，控制器具体做了什么？",
+      "expected_retrieval_keywords": ["控制器", "取出", "指令", "顺序"],
+      "expected_answer_keywords": ["控制器", "顺序"]
+    },
+    {
+      "question": "教材对存储程序和程序控制之间关系是如何表述的？",
+      "expected_retrieval_keywords": ["存储程序", "程序控制", "主要思想"],
+      "expected_answer_keywords": ["存储程序", "程序控制"]
+    },
+    {
+      "question": "在该教材语境下，为什么说冯诺依曼思想很重要？",
+      "expected_retrieval_keywords": ["冯诺依曼", "主要思想", "结构"],
+      "expected_answer_keywords": ["冯诺依曼"]
+    },
+    {
+      "question": "若比较 CISC/RISC 与流水线，重点分别是什么？",
+      "expected_retrieval_keywords": ["CISC", "RISC", "流水线"],
+      "expected_answer_keywords": ["CISC", "RISC", "流水线"]
+    },
+    {
+      "question": "存储层次与 CPU 性能指标之间有什么关联线索？",
+      "expected_retrieval_keywords": ["存储", "性能", "CPI", "时钟"],
+      "expected_answer_keywords": ["性能", "CPI"]
+    },
+    {
+      "question": "I/O 方式中的中断和 DMA 在开销上可能有什么差异？",
+      "expected_retrieval_keywords": ["中断", "DMA", "I/O"],
+      "expected_answer_keywords": ["中断", "DMA"]
+    },
+    {
+      "question": "从体系结构角度看，取指和执行为什么要被强调？",
+      "expected_retrieval_keywords": ["取指", "执行", "控制器"],
+      "expected_answer_keywords": ["取指", "执行"]
+    },
+    {
+      "question": "如果要复习本章，优先记住哪几个关键词？",
+      "expected_retrieval_keywords": ["冯诺依曼", "存储程序", "程序控制", "CPI"],
+      "expected_answer_keywords": ["冯诺依曼", "存储程序", "程序控制"]
+    },
+    {
+      "question": "请综合概括这章在‘体系结构基础’方面的核心主线。",
+      "expected_retrieval_keywords": ["冯诺依曼", "存储程序", "程序控制", "取指", "执行"],
+      "expected_answer_keywords": ["冯诺依曼", "存储程序", "程序控制"]
+    }
+  ]
+}
